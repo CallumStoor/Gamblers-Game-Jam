@@ -2138,7 +2138,7 @@ MonoBehaviour:
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 1
-  m_FillAmount: 1
+  m_FillAmount: 0
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
@@ -3031,10 +3031,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a1a19da255c59242bedc51d38ac4834, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InfomationManager
+  powerRatio: 1.5
   temperatureObject: {fileID: 174698720}
   demandObject: {fileID: 956360737}
   powerObject: {fileID: 1677257341}
-  powerRatio: 1.5
 --- !u!1 &2139072773
 GameObject:
   m_ObjectHideFlags: 0
