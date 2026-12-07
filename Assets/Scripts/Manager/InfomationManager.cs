@@ -1,10 +1,11 @@
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEngine.Rendering.DebugUI;
 
 public class InformationManager : MonoBehaviour
 {
-    [SerializeField] private float powerRatio = 1.5f;
+    [SerializeField] private float powerMultiplier = 0.2f;
+    [SerializeField] private float startingDemand = 10f;
+    [SerializeField] private float temperatureDemandMultiplier = 0.15f;
 
     [Header("UI Objects")]
     [SerializeField] private GameObject temperatureObject;
@@ -22,10 +23,18 @@ public class InformationManager : MonoBehaviour
         powerImage = GetChildImage(powerObject);
     }
 
+
     private void Update()
     {
-        //TemperatureChange(PowerGet() * powerRatio);
+        TemperatureChange(PowerGet() * Time.deltaTime * 0.8f);
+
+        DemandChange
+        (
+            -(PowerGet() + TemperatureGet() * temperatureDemandMultiplier)
+            * Time.deltaTime / startingDemand
+        );
     }
+
 
     private Image GetChildImage(GameObject item)
     {
@@ -84,6 +93,6 @@ public class InformationManager : MonoBehaviour
     }
     public float PowerGet()
     {
-        return powerImage.fillAmount;
+        return powerImage.fillAmount * powerMultiplier;
     }
 }
