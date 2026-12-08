@@ -8,6 +8,16 @@ public class InfomationUI : MonoBehaviour
     [SerializeField] private GameObject demandObject;
     [SerializeField] private GameObject powerObject;
 
+    private void OnEnable()
+    {
+        
+    }
+
+    private void OnDisable()
+    {
+        
+    }
+
     private void Start()
     {
         GetChildImage(temperatureObject);
@@ -15,7 +25,7 @@ public class InfomationUI : MonoBehaviour
         GetChildImage(powerObject);
     }
 
-    public void UpdateUI()
+    public void UpdateTempeture()
     {
         Debug.Log("UI Updated");
     }
