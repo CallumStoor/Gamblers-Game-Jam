@@ -7,22 +7,22 @@ public class InformationManager : MonoBehaviour
     [SerializeField] private float startingDemand = 10f;
     [SerializeField] private float temperatureDemandMultiplier = 0.15f;
 
-    [Header("UI Objects")]
-    [SerializeField] private GameObject temperatureObject;
-    [SerializeField] private GameObject demandObject;
-    [SerializeField] private GameObject powerObject;
+    private float TemperatureValue;
+    private float DemandValue = 1;
+    private float PowerValue;
 
-    private Image temperatureImage;
-    private Image demandImage;
-    private Image powerImage;
+    public static InformationManager Instance;
 
-    private void Start()
+    private void Awake()
     {
-        temperatureImage = GetChildImage(temperatureObject);
-        demandImage = GetChildImage(demandObject);
-        powerImage = GetChildImage(powerObject);
-    }
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
 
+        Instance = this;
+    }
 
     private void Update()
     {
@@ -35,64 +35,42 @@ public class InformationManager : MonoBehaviour
         );
     }
 
-
-    private Image GetChildImage(GameObject item)
-    {
-        if (item == null || item.transform.childCount == 0)
-        {
-            Debug.LogError("UI Object is missing or has no child!", this);
-            return null;
-        }
-
-        Image image = item.transform.GetChild(0).GetComponent<Image>();
-
-        if (image == null)
-        {
-            Debug.LogError("Child object does not contain an Image component!", item);
-        }
-
-        return image;
-    }
-
     public void TemperatureChange(float value)
-    {
-        if (temperatureImage != null)
-            temperatureImage.fillAmount = Mathf.Clamp(temperatureImage.fillAmount + value, 0, 1);
+    {        
+        TemperatureValue = Mathf.Clamp(TemperatureValue + value, 0, 1);
     }
     public void TemperatureSet(float value)
     {
-        temperatureImage.fillAmount = Mathf.Clamp(value, 0, 1);
+        TemperatureValue = Mathf.Clamp(value, 0, 1);
     }
     public float TemperatureGet()
     {
-        return temperatureImage.fillAmount;
+        return TemperatureValue;
     }
 
     public void DemandChange(float value)
     {
-        if (demandImage != null)
-            demandImage.fillAmount = Mathf.Clamp(demandImage.fillAmount + value, 0, 1);
+        DemandValue = Mathf.Clamp(DemandValue + value, 0, 1);
     }
     public void DemandSet(float value)
     {
-        demandImage.fillAmount = Mathf.Clamp(value, 0, 1);
+        DemandValue = Mathf.Clamp(value, 0, 1);
     }
     public float DemandGet()
     {
-        return demandImage.fillAmount;
+        return DemandValue;
     }
 
     public void PowerChange(float value)
     {
-        if (powerImage != null)
-            powerImage.fillAmount = Mathf.Clamp(powerImage.fillAmount + value, 0, 1);
+        PowerValue = Mathf.Clamp(PowerValue + value, 0, 1);
     }
     public void PowerSet(float value)
     {
-        powerImage.fillAmount = Mathf.Clamp(value, 0, 1);
+        PowerValue = Mathf.Clamp(value, 0, 1);
     }
     public float PowerGet()
     {
-        return powerImage.fillAmount * powerMultiplier;
+        return PowerValue * powerMultiplier;
     }
 }

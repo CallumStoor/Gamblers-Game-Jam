@@ -1,10 +1,15 @@
 
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class RotationUi : MonoBehaviour, IDragHandler, IPointerDownHandler
+public class RotationUi : MonoBehaviour, IDragHandler, IPointerDownHandler, IPointerUpHandler
 {
+    [Tooltip("You can do 360 * by the number of rotations you want in the input section")]
+    [SerializeField] float fullRotationAngle = 360;
+
+    [Header("Referances")]
     [SerializeField] Image turnAmount;
     [SerializeField] RectTransform _object;
     [SerializeField] Canvas canvas;
@@ -21,6 +26,11 @@ public class RotationUi : MonoBehaviour, IDragHandler, IPointerDownHandler
     public void OnPointerDown(PointerEventData eventData)
     {
         RotateObject(eventData);
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        isDragging = false;
     }
 
     private void RotateObject(PointerEventData eventData)
@@ -51,10 +61,19 @@ public class RotationUi : MonoBehaviour, IDragHandler, IPointerDownHandler
 
         totalRotation += angleDifference;
 
+        if (totalRotation > fullRotationAngle)
+        {
+            totalRotation = fullRotationAngle;
+        }
+        else if (totalRotation < 0)
+        {
+            totalRotation = 0;
+        }
+
         previousAngle = currentAngle;
 
         _object.localRotation = Quaternion.Euler(0, 0, -totalRotation);
 
-        turnAmount.fillAmount = Mathf.Clamp01(Mathf.Abs(totalRotation) / 360f);
+        turnAmount.fillAmount = Mathf.Clamp(Mathf.Abs(totalRotation) / fullRotationAngle, 0, 1);
     }
 }

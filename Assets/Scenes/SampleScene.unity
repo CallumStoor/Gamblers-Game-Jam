@@ -2017,7 +2017,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 176bb08d2b3ab684bb77446481a9d752, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RotationUi
-  turnAmount: {fileID: 1929904590}
+  fullRotationAngle: 1440
+  turnAmount: {fileID: 2025811202}
   _object: {fileID: 1914815036}
   canvas: {fileID: 204298580}
 --- !u!1 &1411934683
@@ -2300,7 +2301,7 @@ GameObject:
   - component: {fileID: 1600237489}
   m_Layer: 0
   m_Name: PlayerController
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3111,7 +3112,7 @@ GameObject:
   - component: {fileID: 2053587439}
   m_Layer: 0
   m_Name: GameManager
-  m_TagString: Untagged
+  m_TagString: GameController
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3146,9 +3147,6 @@ MonoBehaviour:
   powerMultiplier: 0.05
   startingDemand: 30
   temperatureDemandMultiplier: 0.5
-  temperatureObject: {fileID: 174698720}
-  demandObject: {fileID: 956360737}
-  powerObject: {fileID: 1677257341}
 --- !u!1 &2139072773
 GameObject:
   m_ObjectHideFlags: 0
