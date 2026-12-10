@@ -8,31 +8,32 @@ public class InfomationUI : MonoBehaviour
     [SerializeField] private GameObject demandObject;
     [SerializeField] private GameObject powerObject;
 
-    private void OnEnable()
-    {
-        
-    }
-
-    private void OnDisable()
-    {
-        
-    }
+    private Image tempertureImage;
+    private Image demandImage;
+    private Image powerImage;
 
     private void Start()
     {
-        GetChildImage(temperatureObject);
-        GetChildImage(demandObject);
-        GetChildImage(powerObject);
+        tempertureImage = GetChildImage(temperatureObject);
+        demandImage = GetChildImage(demandObject);
+        powerImage = GetChildImage(powerObject);
     }
 
-    public void UpdateTempeture()
+    public void UpdateTempeture(float value)
     {
-        Debug.Log("UI Updated");
+        tempertureImage.fillAmount = value;
+    }
+    public void UpdateDemand(float value)
+    {
+        demandImage.fillAmount = value;
+    }
+    public void UpdatePower(float value)
+    {
+        powerImage.fillAmount = value;
     }
 
     private Image GetChildImage(GameObject item)
     {
-        Image image = item.transform.GetChild(0).GetComponent<Image>();
-        return image;
+        return item.transform.GetChild(0).GetComponent<Image>();
     }
 }

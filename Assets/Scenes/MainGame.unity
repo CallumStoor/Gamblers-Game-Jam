@@ -422,7 +422,7 @@ GameObject:
   - component: {fileID: 174698723}
   - component: {fileID: 174698722}
   m_Layer: 5
-  m_Name: BarTop Total
+  m_Name: TemeratureTotal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1337,7 +1337,7 @@ GameObject:
   - component: {fileID: 956360740}
   - component: {fileID: 956360739}
   m_Layer: 5
-  m_Name: BarBottom Total
+  m_Name: DemandTotal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2433,7 +2433,7 @@ GameObject:
   - component: {fileID: 1677257344}
   - component: {fileID: 1677257343}
   m_Layer: 5
-  m_Name: RightBar Total
+  m_Name: PowerTotal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3110,6 +3110,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2053587438}
   - component: {fileID: 2053587439}
+  - component: {fileID: 2053587440}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: GameController
@@ -3147,6 +3148,24 @@ MonoBehaviour:
   powerMultiplier: 0.05
   startingDemand: 30
   temperatureDemandMultiplier: 0.5
+  tempetureEvent: {fileID: 11400000, guid: 562d95e803516164c9647c88c2f9db12, type: 2}
+  powerEvent: {fileID: 11400000, guid: dc764483db2e7324fb837d6b1dfe5984, type: 2}
+  demandEvent: {fileID: 11400000, guid: e90348b1d4b065145b4dffe617f9f8f7, type: 2}
+--- !u!114 &2053587440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053587437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bd7311c65b9455498cde9c6821ca7ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfomationUI
+  temperatureObject: {fileID: 174698720}
+  demandObject: {fileID: 956360737}
+  powerObject: {fileID: 1677257341}
 --- !u!1 &2139072773
 GameObject:
   m_ObjectHideFlags: 0
