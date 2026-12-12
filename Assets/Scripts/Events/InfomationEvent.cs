@@ -1,26 +1,23 @@
 using UnityEngine;
-using System.Collections.Generic;
+using UnityEngine.Events;
 
-[CreateAssetMenu (menuName = "Infomation Event")]
-public class InfomationEvent : ScriptableObject
+public class InfomationEvent : MonoBehaviour
 {
-    List<InfomationEventListener> listeners = new List<InfomationEventListener>();
-    public void TriggerEvent(float value)
+    [HideInInspector] public UnityEvent<float> TempetureEvent = new();
+    [HideInInspector] public UnityEvent<float> PowerEvent = new();
+    [HideInInspector] public UnityEvent<float> DemandEvent = new();
+    [HideInInspector] public UnityEvent<GameObject> SwitchFlipped = new();
+
+    public static InfomationEvent Instance;
+
+    private void Awake()
     {
-        for (int i = 0; i < listeners.Count; i++)
+        if (Instance != null && Instance != this)
         {
-            listeners[i].OnEventTrigger(value);
+            Destroy(gameObject);
+            return;
         }
-    }
 
-    public void AddListener(InfomationEventListener listener)
-    {
-        listeners.Add(listener);
+        Instance = this;
     }
-
-    public void RemoveListener(InfomationEventListener listener)
-    {
-        listeners.Remove(listener);
-    }
-
 }

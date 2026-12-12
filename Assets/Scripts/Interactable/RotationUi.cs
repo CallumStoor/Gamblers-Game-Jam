@@ -1,12 +1,10 @@
-
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class RotationUi : MonoBehaviour, IDragHandler, IPointerDownHandler, IPointerUpHandler
 {
-    [Tooltip("You can do 360 * by the number of rotations you want in the input section")]
+    [Header("Values"), Tooltip("You can do 360 * by the number of rotations you want in the input section")]
     [SerializeField] float fullRotationAngle = 360;
 
     [Header("Referances")]
@@ -14,9 +12,28 @@ public class RotationUi : MonoBehaviour, IDragHandler, IPointerDownHandler, IPoi
     [SerializeField] RectTransform _object;
     [SerializeField] Canvas canvas;
 
+    public float decreasePerSecond;
+
     private float previousAngle;
     private float totalRotation;
     private bool isDragging;
+
+    private void Update()
+    {
+        if (decreasePerSecond > 0)
+        {
+            totalRotation -= decreasePerSecond * fullRotationAngle * Time.deltaTime;
+        }
+        UpdateRotation();
+    }
+    private void UpdateRotation()
+    {
+        _object.localRotation = Quaternion.Euler(0, 0, -totalRotation);
+
+        float normalizedValue = Mathf.Clamp01(totalRotation / fullRotationAngle);
+        InformationManager.Instance.RotationPowerSet(normalizedValue);
+        turnAmount.fillAmount = normalizedValue;
+    }
 
     public void OnDrag(PointerEventData eventData)
     {
@@ -71,9 +88,5 @@ public class RotationUi : MonoBehaviour, IDragHandler, IPointerDownHandler, IPoi
         }
 
         previousAngle = currentAngle;
-
-        _object.localRotation = Quaternion.Euler(0, 0, -totalRotation);
-
-        turnAmount.fillAmount = Mathf.Clamp(Mathf.Abs(totalRotation) / fullRotationAngle, 0, 1);
     }
 }

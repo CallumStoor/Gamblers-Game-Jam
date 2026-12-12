@@ -12,7 +12,21 @@ public class InfomationUI : MonoBehaviour
     private Image demandImage;
     private Image powerImage;
 
-    private void Start()
+    private void OnEnable()
+    {
+        InfomationEvent.Instance.TempetureEvent.AddListener(UpdateTempeture);
+        InfomationEvent.Instance.DemandEvent.AddListener(UpdateDemand);
+        InfomationEvent.Instance.PowerEvent.AddListener(UpdatePower);
+    }
+
+    private void OnDisable()
+    {
+        InfomationEvent.Instance.TempetureEvent.RemoveListener(UpdateTempeture);
+        InfomationEvent.Instance.DemandEvent.RemoveListener(UpdateDemand);
+        InfomationEvent.Instance.PowerEvent.RemoveListener(UpdatePower);
+    }
+
+    private void Awake()
     {
         tempertureImage = GetChildImage(temperatureObject);
         demandImage = GetChildImage(demandObject);

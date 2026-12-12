@@ -5,8 +5,9 @@ public class ToggleImage : MonoBehaviour
 {
     [SerializeField] private GameObject image1;
     [SerializeField] private GameObject image2;
+    [SerializeField] private SwitchScriptableObject activation;
 
-    private bool isToggled = false;
+    public bool isToggled = false;
 
     private void Start()
     {
@@ -21,5 +22,7 @@ public class ToggleImage : MonoBehaviour
 
         image1.SetActive(!isToggled);
         image2.SetActive(isToggled);
+
+        activation.ActivateSwitch(isToggled);
     }
 }

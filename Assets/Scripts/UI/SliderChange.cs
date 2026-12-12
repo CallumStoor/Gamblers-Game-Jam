@@ -3,7 +3,6 @@ using UnityEngine.UI;
 
 public class SliderChange : MonoBehaviour
 {
-    [SerializeField] private InformationManager infoManager;
     private Slider slider;
 
     private void Awake()
@@ -13,6 +12,6 @@ public class SliderChange : MonoBehaviour
 
     public void UpdateValue()
     {
-        infoManager.PowerSet(slider.value / 10);
+        InformationManager.Instance.SliderPowerSet(slider.normalizedValue);
     }
 }
