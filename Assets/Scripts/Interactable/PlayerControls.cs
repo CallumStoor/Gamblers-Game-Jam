@@ -1,9 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerControls : MonoBehaviour
 {
-    [SerializeField] private float clickValue = 0.01f;
+    public float clickValue = 0.01f;
+    [SerializeField] private Animator animator;
+
 
     public void OnJump(InputAction.CallbackContext context)
     {
@@ -13,5 +16,6 @@ public class PlayerControls : MonoBehaviour
         }
 
         InformationManager.Instance.TemperatureChange(-clickValue);
+        animator.SetTrigger("click");
     }
 }

@@ -3,19 +3,22 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SwitchScriptableObjects/PowerDivert")]
 public class PowerDivert : SwitchScriptableObject
 {
-    public float DecreaseValue = 0.1f;
+    public float increaseAmount = 0.005f;
 
     public override void ActivateSwitch(bool isActive)
     {
         if (isActive)
         {
-            InformationManager.Instance.valveUI.decreasePerSecond = DecreaseValue;
-            InformationManager.Instance.TemperatureDecrease = 1 - DecreaseValue;
+            GameObject.FindWithTag("Player").GetComponent<PlayerControls>().clickValue += increaseAmount;
+            InformationManager.Instance.PowerOutputCap(increaseAmount * 20);
+            InformationManager.Instance.UpdatePowerValue();
         }
         else
         {
-            InformationManager.Instance.valveUI.decreasePerSecond = 0;
-            InformationManager.Instance.TemperatureDecrease = 1;
-        }       
+            GameObject.FindWithTag("Player").GetComponent<PlayerControls>().clickValue = 0.01f;
+            InformationManager.Instance.PowerOutputCap(0);
+            InformationManager.Instance.UpdatePowerValue();
+        }
+        
     }
 }
