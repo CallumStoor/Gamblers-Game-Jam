@@ -7,18 +7,16 @@ public class PowerDivert : SwitchScriptableObject
 
     public override void ActivateSwitch(bool isActive)
     {
+        PlayerControls playerControls = GameObject.FindWithTag("Player").GetComponent<PlayerControls>();
+
         if (isActive)
         {
-            GameObject.FindWithTag("Player").GetComponent<PlayerControls>().clickValue += increaseAmount;
-            InformationManager.Instance.PowerOutputCap(increaseAmount * 20);
-            InformationManager.Instance.UpdatePowerValue();
+            playerControls.clickValue += increaseAmount;
         }
         else
         {
-            GameObject.FindWithTag("Player").GetComponent<PlayerControls>().clickValue = 0.01f;
-            InformationManager.Instance.PowerOutputCap(0);
-            InformationManager.Instance.UpdatePowerValue();
+            playerControls.clickValue = 0.01f;            
         }
-        
+        playerControls.doesReduce = isActive;
     }
 }

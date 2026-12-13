@@ -12,7 +12,7 @@ public class Timer : MonoBehaviour
     {
         InfomationEvent.Instance.GoalReached.AddListener(TimerReset);
 
-        timer = timeLength;
+        timer = timeLength + 2;
     }
 
     private void Update()
@@ -24,6 +24,7 @@ public class Timer : MonoBehaviour
         }
         else if (timer <= 0)
         {
+            timeLength -= 0.5f;
             timer = timeLength;
             InfomationEvent.Instance.TimerEnd.Invoke();
         }

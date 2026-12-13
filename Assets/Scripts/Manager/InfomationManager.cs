@@ -20,7 +20,6 @@ public class InformationManager : MonoBehaviour
     private float rotationPowerMaximum = 0.1155f;
     private float SliderPowerValue;
     private float RotationPowerValue;
-    private float PowerCap = 0;
 
     private InfomationUI infomationUI;
 
@@ -105,7 +104,7 @@ public class InformationManager : MonoBehaviour
     // -- Power Functions --//
     public void SliderPowerSet(float value)
     {
-        SliderPowerValue = Mathf.Clamp01(value) * SliderPowerMaximum - PowerCap;
+        SliderPowerValue = Mathf.Clamp01(value) * SliderPowerMaximum;
         UpdatePowerValue();
     }
     public void RotationPowerSet(float value)
@@ -117,10 +116,6 @@ public class InformationManager : MonoBehaviour
     {
         PowerValue = Mathf.Clamp01(SliderPowerValue + RotationPowerValue);
         InfomationEvent.Instance.PowerEvent.Invoke(PowerValue);
-    }
-    public void PowerOutputCap(float value)
-    {
-        PowerCap = value;
     }
     public float PowerGet()
     {
