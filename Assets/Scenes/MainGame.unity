@@ -866,7 +866,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_ComponentVersion: 3
+  m_ComponentVersion: 2
   m_LightType: 4
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.5
@@ -2433,11 +2433,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7752712378315271402, guid: 93e4deb2b45a27b4aa5814d867f427f2, type: 3}
       propertyPath: m_text
-      value: 
+      value: Target Update
       objectReference: {fileID: 0}
     - target: {fileID: 7752712378315271402, guid: 93e4deb2b45a27b4aa5814d867f427f2, type: 3}
       propertyPath: m_fontSize
-      value: 36
+      value: 47.2
       objectReference: {fileID: 0}
     - target: {fileID: 7752712378315271402, guid: 93e4deb2b45a27b4aa5814d867f427f2, type: 3}
       propertyPath: m_margin.x
@@ -4536,6 +4536,7 @@ GameObject:
   - component: {fileID: 2082649121}
   - component: {fileID: 2082649123}
   - component: {fileID: 2082649122}
+  - component: {fileID: 2082649124}
   m_Layer: 5
   m_Name: Overlay
   m_TagString: Untagged
@@ -4575,7 +4576,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.28235295}
+  m_Color: {r: 0.72327036, g: 0, b: 0, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4600,6 +4601,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2082649120}
   m_CullTransparentMesh: 1
+--- !u!114 &2082649124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2082649120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b93df8054e2a834992a53d435a2768e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ColorChange
+  timeToChange: 1
+  minAlpha: 0
+  maxAlpha: 0.6
+  isFadeActive: 0
 --- !u!1001 &1664975087607542627
 PrefabInstance:
   m_ObjectHideFlags: 0
